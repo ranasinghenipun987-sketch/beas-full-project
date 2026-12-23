@@ -1,0 +1,9 @@
+{
+  "@@locale": "en",
+  "appTitle": "BEAS Donor",
+  "homeTab": "Home",
+  "mapTab": "Nearby",
+  "alertsTab": "Alerts",
+  "profileTab": "Profile",
+  "eligibilityDisclaimer": "Interval-based estimate only. Medical fitness is decided at the donation site."
+}

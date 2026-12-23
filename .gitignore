@@ -1,0 +1,47 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*service-account*.json
+*firebase-adminsdk*.json
+google-services.json
+GoogleService-Info.plist
+
+# Local helper scripts (do not commit)
+backend/make_admin.py
+backend/check_alerts.py
+
+# Python / FastAPI
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / Angular
+node_modules/
+/frontend/dashboard/dist/
+/frontend/dashboard/.angular/
+npm-debug.log*
+
+# Flutter / Dart / Android
+/frontend/mobile/.dart_tool/
+/frontend/mobile/.flutter-plugins
+/frontend/mobile/.flutter-plugins-dependencies
+/frontend/mobile/.packages
+/frontend/mobile/build/
+/frontend/mobile/android/.gradle/
+/frontend/mobile/android/local.properties
+*.apk
+*.aab
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

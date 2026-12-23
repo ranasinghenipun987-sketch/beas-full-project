@@ -1,0 +1,33 @@
+# BEAS Folder Ownership (Only M1 merges to main)
+/database/ @komul-harana
+/infra/ @komul-harana
+/scripts/ @komul-harana
+/README.md @komul-harana
+/.github/ @komul-harana
+
+/api/app/core/ @pdd-nethsara
+/api/app/auth/ @pdd-nethsara
+/api/app/donors/ @pdd-nethsara
+/api/app/donations/ @pdd-nethsara
+
+/api/app/requests/ @k-chathura
+/api/app/matching/ @k-chathura
+/api/app/notifications/ @k-chathura
+
+/api/app/admin/ @jpd-madhusankha
+/api/app/places/ @jpd-madhusankha
+/api/app/scheduler/ @jpd-madhusankha
+
+/mobile/lib/features/auth/ @mithila-punyajith
+/mobile/lib/features/home/ @mithila-punyajith
+/mobile/lib/features/profile/ @mithila-punyajith
+/mobile/lib/features/donations/ @mithila-punyajith
+/mobile/lib/l10n/ @mithila-punyajith
+
+/mobile/lib/features/map/ @dda-nipun
+/mobile/lib/features/alerts/ @dda-nipun
+/mobile/lib/services/fcm/ @dda-nipun
+
+/web/src/app/hospital/ @sanjula-nawodya
+/web/src/app/admin/ @jl-tharusha
+/docs/ @jl-tharusha
