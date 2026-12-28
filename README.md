@@ -1,83 +1,101 @@
 # BEAS — Blood Emergency Alert System
 
-**Academic two-month group development project — Online Group 02**
+**Academic Group Software Engineering Project — Online Group 02**  
+C-Clarke International Institute of Digital Sciences · Advanced AI & Software Engineering  
+**Supervisor:** Mr. Dinal Sanjula
 
-> **Keep assignments separate:** This repository is for the approved two-month BEAS development project. The separate Project Management group assignment must have its own deliverables and submission, unless the lecturer explicitly directs otherwise. Do not treat this README as the Project Management assignment.
+> **Medical & Safety Disclaimer:** BEAS is an academic software engineering prototype, not a clinically validated blood-supply or emergency-dispatch system. Blood group and donation eligibility dates are self-reported estimates only; qualified donation-site medical staff always make the final eligibility decision. All test accounts below use fictional data for academic demonstration.
 
-> **Safety:** BEAS is an academic prototype, not a clinically validated blood-supply or emergency-dispatch service. Donor-entered blood group and eligibility information is unverified. Qualified professionals make final donation eligibility decisions. Use fictional test data unless the supervisor approves a controlled test.
+---
 
-## Overview and objectives
+## Overview
 
-BEAS connects approved hospitals with potential donors through emergency blood requests, donor alerts and response tracking. Its objectives are to support hospital registration/verification, request creation, donor matching, donor responses, hospital status tracking and administrator statistics.
+The **Blood Emergency Alert System (BEAS)** connects verified hospitals with nearby voluntary blood donors during urgent blood shortages. It consists of three integrated applications backed by a shared PostgreSQL + PostGIS database:
 
-## Main workflow
+- **Donor Mobile App (Flutter):** Onboarding with prior-donation eligibility check, configurable 4-month eligibility countdown, donation history CRUD, nearby blood banks/hospitals/camps on an interactive OpenStreetMap, emergency alert responses (`Accept`, `On the way`, `Decline`), alert pause/resume, and English / Sinhala localization.
+- **Hospital Portal (Angular):** Hospital registration (pending admin approval), emergency blood request creation (blood group, units, urgency, search radius), live aggregate donor response tracking, and request status management (`Open`, `Fulfilled`, `Closed`).
+- **Admin Dashboard (Angular):** Hospital verification (`Approve` / `Reject`), blood bank & camp location management, and system-wide analytics (donor distribution by blood group, request volume, and response rate).
 
-1. Hospital registers and receives `pending` status.
-2. Administrator reviews and approves the hospital.
-3. Approved hospital creates an emergency request.
-4. API matches potential donors using the agreed rules.
-5. Donors receive in-app alerts; push alerts require Firebase configuration.
-6. Donors respond and the hospital sees aggregate response counts.
-7. Hospital closes the request as fulfilled or cancelled.
-8. Administrator reviews aggregate statistics.
+---
 
-## Technology
+## Technology Stack
 
 | Layer | Technology | Purpose |
 |---|---|---|
-| Web | Angular, TypeScript, SCSS | Hospital and administrator portal |
-| API | Python, FastAPI, Pydantic | Authentication, validation and business rules |
-| Database | Neon PostgreSQL, PostGIS | Records and location queries |
-| Authentication | Appwrite Authentication | Identity and access tokens |
-| Mobile | Flutter / Dart | Donor application |
-| Push | Firebase Cloud Messaging | Android push alerts |
-| Maps | Google Maps Flutter | Nearby places |
+| **Backend API** | Python 3, FastAPI, Pydantic, `psycopg2-binary` | REST API (`/api/v1`), JWT verification, business rules, scheduled reminders |
+| **Database** | Neon PostgreSQL + PostGIS | Relational storage & geospatial radius matching (`ST_DWithin`) |
+| **Authentication** | Appwrite Authentication | User identity management and short-lived JWT issuance |
+| **Web Dashboard** | Angular, TypeScript, SCSS | Hospital & Administrator web portals |
+| **Mobile App** | Flutter / Dart, `flutter_map` (OpenStreetMap), `geolocator` | Voluntary donor application (Android & Web) |
+| **Push Alerts** | Firebase Cloud Messaging (FCM) | Mobile push notification integration |
 
-## Repository structure
+---
+
+## Repository Structure
 
 ```text
-beas/
-├── api/                 # FastAPI backend and tests
-├── database/            # PostgreSQL/PostGIS migrations
-├── docs/                # Architecture, setup, testing, workflow and viva
-├── infra/               # Infrastructure notes
-├── mobile/              # Flutter donor application
-├── scripts/             # Fictional seed data and helper scripts
-├── web/                 # Angular hospital/admin portal
-└── .github/             # CI and pull-request templates
+beas-full-project/
+├── backend/                  # FastAPI REST API, business rules, tests
+│   ├── app/                  # Routes, schemas, auth, DB, notifications, jobs
+│   ├── tests/                # Pytest unit and API tests
+│   └── requirements.txt
+├── frontend/
+│   ├── dashboard/            # Angular Hospital & Admin Web Dashboard
+│   └── mobile/               # Flutter Donor Mobile App (Android & Web)
+├── database/
+│   └── migrations/           # PostgreSQL + PostGIS SQL migrations
+├── docs/                     # Project documentation
+│   ├── SETUP_GUIDE.md        # Environment setup & local run instructions
+│   ├── ARCHITECTURE.md       # System architecture, rules & API reference
+│   └── TESTING_AND_DEMO.md   # End-to-end demo script & test verification
+├── scripts/                  # Seed SQL & Appwrite reference notes
+├── .gitignore
+└── README.md
 ```
 
-Generated folders (`node_modules`, `.venv`, `.dart_tool`, `build`, `dist`) are excluded. Install dependencies locally using the setup guide.
+---
 
-## Getting started
+## Quick Start (Local Development)
 
-1. Read [Neon setup](docs/NEON_SETUP.md) first. This project uses Neon PostgreSQL + PostGIS for data and Appwrite Authentication for sign-in.
-2. Create the Neon project on its Free plan and review its usage limits before deployment.
-3. Read [Setup on Windows](docs/SETUP_WINDOWS.md), [Architecture](docs/ARCHITECTURE.md) and [Open decisions](docs/OPEN_DECISIONS.md).
-4. Start API, web and mobile in separate terminals.
-5. Follow [End-to-end demo](docs/END_TO_END_DEMO.md).
+Open **3 separate terminals** from the repository root (`beas-full-project`):
 
-Never commit real `.env` files, Appwrite API keys, database passwords, Firebase service-account files or private user data.
+### 1. Backend API (`http://localhost:8000`)
+```powershell
+cd backend
+.\venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+```
+API docs (Swagger UI): `http://localhost:8000/docs`
 
-## C-Clarke development and viva requirements
+### 2. Hospital & Admin Dashboard (`http://localhost:4200`)
+```powershell
+cd frontend\dashboard
+npm start
+```
 
-Every member must gain practical experience in **frontend, backend, QA/testing and project management**. Technical ownership is a mentoring focus, not a restriction. Rotate Scrum Master and supporting roles every sprint. Maintain Jira tickets, daily stand-up notes and recorded sprint-review evidence. Every member must understand the complete application and practise making a code change.
+### 3. Donor Mobile App (`http://localhost:5000`)
+```powershell
+cd frontend\mobile
+flutter run -d chrome --web-port 5000
+```
 
-Read:
-- [Updated student workflow PDF](docs/BEAS_Complete_Student_Workflow_Guide.pdf)
-- [C-Clarke delivery guidelines](docs/C_CLARKE_DELIVERY_GUIDELINES.md)
-- [Cross-functional rotation](docs/CROSS_FUNCTIONAL_ROTATION.md)
-- [Jira workflow and templates](docs/JIRA_WORKFLOW.md)
-- [Stand-ups and sprint reviews](docs/SPRINT_CEREMONIES.md)
-- [Viva preparation](docs/VIVA_PREPARATION.md)
-- [Submission checklist](docs/SUBMISSION_CHECKLIST.md)
+For full first-time environment setup (Neon DB, Appwrite, `.env`, dependencies), see **[docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md)**.
 
-## Documentation index
+---
 
-- [Neon setup](docs/NEON_SETUP.md) · [Windows setup](docs/SETUP_WINDOWS.md) · [Architecture](docs/ARCHITECTURE.md) · [Student workflow](docs/STUDENT_WORKFLOW.md)
-- [Testing](docs/TEST_PLAN.md) · [Demo](docs/END_TO_END_DEMO.md) · [Implementation status](docs/IMPLEMENTATION_STATUS.md)
-- [Git rules](docs/branch-rules.md) · [AI/reference log](docs/ailog.md)
+## Demo & Test Login Accounts
 
-## Status
+Use these fictional test accounts to evaluate all three roles in the development environment:
 
-This is a source package configured for Neon PostgreSQL + PostGIS and Appwrite Authentication. The team must still complete local builds, Appwrite Authentication and Neon PostgreSQL integration, Android device testing and end-to-end verification before claiming the system is fully working. See `docs/IMPLEMENTATION_STATUS.md`.
+| Role | Portal URL | Username (Email) | Password | Notes |
+|---|---|---|---|---|
+| **Administrator** | `http://localhost:4200` | `admin@beas.test` | `Admin@1234` | Approve/reject hospitals, manage places, view analytics |
+| **Hospital** | `http://localhost:4200` | `wch123@gmail.com` | `Hospital@1234` | Or register a new hospital and approve it using the Admin login |
+| **Donor** | `http://localhost:5000` | `donor_test8@beas.test` | `Donor@1234` | Or create a new donor profile directly in the app |
+
+---
+
+## Documentation
+
+- **[Setup Guide](docs/SETUP_GUIDE.md)** — Prerequisites, database migrations, `.env` configuration, and Windows run notes.
+- **[System Architecture & API](docs/ARCHITECTURE.md)** — Architecture overview, PostGIS matching, eligibility rules, and REST endpoints.
+- **[Testing & Demo Guide](docs/TESTING_AND_DEMO.md)** — End-to-end demo walkthrough, pytest instructions, and known limitations.

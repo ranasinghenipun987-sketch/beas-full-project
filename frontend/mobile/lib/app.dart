@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:beas_mobile/l10n/app_localizations.dart';
 
 import 'core/api_client.dart';
+import 'core/app_theme.dart';
 import 'core/auth_service.dart';
 import 'core/language_controller.dart';
 import 'features/auth/sign_in_page.dart';
@@ -16,27 +17,19 @@ class BeasDonorApp extends StatelessWidget {
     return ValueListenableBuilder<Locale>(
       valueListenable: LanguageController.locale,
       builder: (context, locale, _) => MaterialApp(
-      title: 'BEAS',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xffb51f36)),
-        useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xfff6f7f9),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.white,
-          foregroundColor: Color(0xff1d2939),
-        ),
+        title: 'BEAS',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.lightTheme,
+        locale: locale,
+        supportedLocales: const [Locale('en'), Locale('si')],
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        home: const AppGate(),
       ),
-      locale: locale,
-      supportedLocales: const [Locale('en'), Locale('si')],
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      home: const AppGate(),
-    ),
     );
   }
 }
@@ -81,7 +74,58 @@ class _AppGateState extends State<AppGate> {
   @override
   Widget build(BuildContext context) {
     if (_checking) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return Scaffold(
+        backgroundColor: AppColors.crimson,
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 82,
+                height: 82,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(24),
+                ),
+                child: const Icon(
+                  Icons.bloodtype,
+                  color: AppColors.crimson,
+                  size: 46,
+                ),
+              ),
+              const SizedBox(height: 18),
+              const Text(
+                'BEAS',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 32,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 1.5,
+                ),
+              ),
+              const SizedBox(height: 6),
+              const Text(
+                'BLOOD EMERGENCY ALERT SYSTEM',
+                style: TextStyle(
+                  color: Color(0xFFFFD6D9),
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 1.6,
+                ),
+              ),
+              const SizedBox(height: 28),
+              const SizedBox(
+                width: 24,
+                height: 24,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  color: Colors.white,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
     }
     if (_signedIn) {
       return DonorHome(
