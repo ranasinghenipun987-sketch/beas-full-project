@@ -45,3 +45,5 @@ npm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+# Local Flutter web testing folder
+/frontend/mobile/web/
